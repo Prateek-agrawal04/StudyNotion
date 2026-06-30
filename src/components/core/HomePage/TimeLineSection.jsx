@@ -39,7 +39,7 @@ const TimeLineSection = () => {
                                 <div className='flex flex-row gap-6' key={index}>
                                     <div className='flex flex-col items-center'>
                                         <div className='w-[50px] h-[50px] bg-white rounded-full flex items-center justify-center'>
-                                            <img src={element.Logo} />
+                                            <img src={element.Logo} alt='elementimage' />
                                         </div>
                                         {index !== timeline.length - 1 && (
                                             <div className='h-10 border-l border-dashed border-bg-richblack-300'></div>

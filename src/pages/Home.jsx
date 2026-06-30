@@ -35,10 +35,10 @@ const Home = () => {
                     With our online coding courses, you can learn at your own pace, from anywhere in the world, and get access to a wealth of resources, including hands-on projects, quizzes, and personalized feedback from instructors.
                 </div>
                 <div className='flex flex-row gap-7 mt-8'>
-                    <CTAButton active={true} linkto={"\signup"}>
+                    <CTAButton active={true} linkto={"/signup"}>
                         Learn More
                     </CTAButton>
-                    <CTAButton active={false} linkto={"\login"}>
+                    <CTAButton active={false} linkto={"/login"}>
                         Book a Demo
                     </CTAButton>
                 </div>
