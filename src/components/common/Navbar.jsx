@@ -14,21 +14,6 @@ const Navbar = () => {
     const { user } = useSelector((state) => state.profile);
     const { totalItems } = useSelector((state) => state.cart);
 
-    // const subLinks = [
-    //     {
-    //         title: "python",
-    //         link: "/catalog/python",
-    //     },
-    //     {
-    //         title: "web dev",
-    //         link: "/catalog/web-development",
-    //     },
-    //     {
-    //         title: "AI ML",
-    //         link: "/catalog/ai-ml",
-    //     },
-    // ]
-
     const [subLinks, setsubLinks] = useState([]);
 
     const fetchsubLinks = async () => {

@@ -8,6 +8,8 @@ import OpenRoute from "./components/core/Auth/OpenRoute";
 import ForgotPassword from "./pages/ForgotPassword";
 import UpdatePassword from "./pages/UpdatePassword";
 import VerifyEmail from "./pages/VerifyEmail";
+import About from "./pages/About";
+import ContactUs from "./pages/ContactUs";
 
 function App() {
   return (
@@ -39,6 +41,12 @@ function App() {
           <OpenRoute>
             <VerifyEmail />
           </OpenRoute>
+          } />
+          <Route path='/about' element={
+            <About />
+          } />
+          <Route path='/contact' element={
+            <ContactUs />
           } />
       </Routes>
     </div>
