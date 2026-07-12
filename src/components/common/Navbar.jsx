@@ -35,7 +35,7 @@ const Navbar = () => {
         return matchPath({ path: route }, location.pathname);
     }
     return (
-        <div className='border-b-[1px] border-b-richblack-700 h-14 flex items-center justify-center'>
+        <div className='fixed top-0 right-0 left-0 z-[1000] border-b-[1px] border-b-richblack-700 h-14 flex items-center justify-center bg-richblack-800'>
             <div className='w-11/12 max-w-maxContent flex flex-row items-center justify-between'>
                 {/* Image */}
                 <Link to="/"><img src={Logo} alt="StudyNotionLogo" width={160} height={42} loading='lazy' /></Link>
@@ -94,7 +94,7 @@ const Navbar = () => {
                     {
                         token === null && (
                             <Link to="/login" >
-                                <button className='border border-richblack-700 bg-richblack-800 text-richblack-100 rounded-md
+                                <button className='border border-richblack-600 bg-richblack-700 text-richblack-100 rounded-md
                                 px-[12px] py-[6px]'>
                                     Log In
                                 </button>
@@ -104,7 +104,7 @@ const Navbar = () => {
                     {
                         token === null && (
                             <Link to="/signup" >
-                                <button className='border border-richblack-700 bg-richblack-800 text-richblack-100 rounded-md
+                                <button className='border border-richblack-600 bg-richblack-700 text-richblack-100 rounded-md
                                 px-[12px] py-[6px]'>
                                     Sign Up
                                 </button>

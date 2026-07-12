@@ -15,7 +15,7 @@ const ContactUs = () => {
                 </div>
             </div>
             <div className=''>
-                <h2 className='font-semibold text-4xl mt-10 text-center text-richblack-5'>Review from other Learners</h2>
+                <h2 className='font-semibold text-4xl mt-10 text-center text-richblack-5'>Reviews from other Learners</h2>
                 {/* ReviewSlider */}
             </div>
             <Footer />
