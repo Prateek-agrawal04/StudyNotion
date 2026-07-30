@@ -25,7 +25,7 @@ const ProfileDropDown = () => {
     <div className='flex items-center'>
       <button className='relative' onClick={() => setOpen((prev) => !prev)} ref={ref}>
         <div className='flex gap-1 items-center'>
-          <img src={user?.image} alt={`profile-${user?.firstName}`} className='w-[30px] h-[30px] rounded-full' />
+          <img src={user?.image} alt={`profile-${user?.firstName}`} className='w-[30px] h-[30px] rounded-full object-cover' />
           <AiOutlineCaretDown className='text-richblack-100 text-sm' />
         </div>
         {open && (

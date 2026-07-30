@@ -164,7 +164,7 @@ module.exports.login = async (req, res) => {
             }
 
             const token = jwt.sign(payload, process.env.JWT_SECRET, {
-                expiresIn: '2h'
+                expiresIn: '24h'
             });
 
             user.token = token;
@@ -174,7 +174,7 @@ module.exports.login = async (req, res) => {
                 expires: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
                 httpOnly: true,
             }
-
+            console.log(process.env.JWT_SECRET);
             return res.cookie("token", token, options).status(200).json({
                 success: true,
                 message: "LoggedIn Successfully",
@@ -235,6 +235,10 @@ exports.changePassword = async (req, res) => {
                 "Passowrd changed successfully. You can now login using new Password"
             );
             console.log("Email sent successfully", emailResponse.response);
+            return res.status(200).json({
+                success: true,
+                message: "Password updated successfully"
+            })
         } catch (error) {
             console.log("Error occured while sending mail", error);
             return res.status(500).json({

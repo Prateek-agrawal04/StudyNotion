@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form';
 import CTAButton from '../core/HomePage/CTAButton';
 import CountryCode from '../../data/countrycode.json'
+import { apiConnector } from '../../services/apiconnector';
+import { contactusEndpoint } from '../../services/apis';
 
 const ContactUsForm = () => {
 
@@ -17,8 +19,11 @@ const ContactUsForm = () => {
     console.log("Logging Data", data);
     setLoading(true);
     try{
-      const response = {status: "OK"}
-      console.log("API Response: ",response);
+      const response = await apiConnector(
+        "POST",
+        contactusEndpoint.CONTACT_US_API,
+        data
+      )
     } catch (error){
       console.log("Error: ", error.message)
     }
@@ -129,7 +134,10 @@ const ContactUsForm = () => {
           }
         </div>
       </div>
-      <button type='submit' className='w-full rounded-md bg-yellow-100 py-2 text-richblack-800 font-bold'>
+      <button
+      disabled={loading}
+      type='submit'
+      className='w-full rounded-md bg-yellow-100 py-2 text-richblack-800 font-bold'>
         Send Message
       </button>
     </form>

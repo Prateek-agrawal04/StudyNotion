@@ -16,7 +16,7 @@ router.post("/login", login);
 router.post("/sendotp", sendOtp);
 
 // Change Password
-router.post("/changePassword", auth, changePassword);
+router.put("/changePassword", auth, changePassword);
 
 // Reset Password Token
 router.post("/reset-password-token", resetPasswordToken);

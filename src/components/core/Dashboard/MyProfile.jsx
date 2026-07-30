@@ -14,7 +14,7 @@ const MyProfile = () => {
 
       {/* section 1 */}
       <div className='flex gap-x-6 bg-richblack-800 p-8 rounded-md items-center'>
-        <img src={user?.image} alt={`profile-${user?.firstName}`} className='rounded-full w-[70px]' width={50} />
+        <img src={user?.image} alt={`profile-${user?.firstName}`} className='aspect-square rounded-full w-[70px] object-cover'/>
         <div className='flex-1 text-base'>
           <span>{user?.firstName}</span>
           <span>{" "}</span>

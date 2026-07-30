@@ -6,11 +6,10 @@ const { uploadFileToCloudinary } = require('../utils/fileUploader.js');
 
 exports.updateProfile = async (req, res) => {
     try {
-        const { dateOfBirth = "", about = "", contactNumber, gender } = req.body;
-
+        const { dateOfBirth = "", about = "", contactNumber, gender, firstName, lastName } = req.body;
         const userId = req.user.id;
 
-        if (!userId || !contactNumber || !gender) {
+        if (!userId || !contactNumber || !gender || !firstName) {
             return res.status(400).json({
                 success: false,
                 message: "All fields are required",
@@ -18,6 +17,9 @@ exports.updateProfile = async (req, res) => {
         }
 
         const userDetails = await User.findById(userId);
+        userDetails.firstName = firstName;
+        userDetails.lastName = lastName;
+
         const profileId = userDetails.additionalDetails;
         const profileDetails = await Profile.findById(profileId);
 
@@ -28,10 +30,12 @@ exports.updateProfile = async (req, res) => {
 
         await profileDetails.save();
 
+       let user = await userDetails.populate("additionalDetails");
+
         return res.status(200).json({
             success: true,
             message: "Profile updated successfully",
-            data: profileDetails,
+            data: user,
         });
     } catch (error) {
         return res.status(500).json({
@@ -122,7 +126,7 @@ exports.updateDisplayPicture = async (req, res)=> {
             {_id: userId},
             {image: uploadedImage.secure_url},
             {new: true}
-        );
+        ).populate("additionalDetails");
 
         return res.status(200).json({
             success: true,
